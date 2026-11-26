@@ -1,6 +1,7 @@
 package vo.vortex;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -47,8 +48,7 @@ public final class ZApplicationContext {
 	 */
 	public Collection<Object> getBeans() {
 		final Map<String, Object> map = ZContext.all();
-		final Collection<Object> values = map.values();
-		return values;
+		return Collections.unmodifiableCollection(map.values());
 	}
 
 	/**
@@ -59,8 +59,7 @@ public final class ZApplicationContext {
 	 */
 	public Set<String> getBeanNames() {
 		final Map<String, Object> map = ZContext.all();
-		final Set<String> ks = map.keySet();
-		return ks;
+		return Collections.unmodifiableSet(map.keySet());
 	}
 
 	/**
@@ -70,7 +69,7 @@ public final class ZApplicationContext {
 	 *
 	 */
 	public Map<String, Object> getBeanMap() {
-		return ZContext.all();
+		return Collections.unmodifiableMap( ZContext.all());
 	}
 
 
