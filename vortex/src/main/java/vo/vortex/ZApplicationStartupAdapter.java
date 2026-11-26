@@ -1,6 +1,7 @@
 package vo.vortex;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -469,7 +470,9 @@ public class ZApplicationStartupAdapter implements ZApplicationStartupProcessor 
 				c++;
 				final URL url = resources.nextElement();
 				final Properties properties = new Properties();
-				properties.load(url.openStream());
+				try (final InputStream openStream = url.openStream()) {
+					properties.load(openStream);
+				}
 
 				final int size = properties.size();
 
