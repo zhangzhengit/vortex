@@ -158,7 +158,7 @@ final class ZMain {
 			LOG.error("APP启动失败，请检查代码", e);
 			ZApplication.printFAIL();
 			LOG.error("APP启动失败，具体原因请看上面日志");
-			System.exit(0);
+			System.exit(1);
 		}
 	}
 
@@ -183,13 +183,13 @@ final class ZMain {
 		if (!PortChecker.isPortIllegal(serverPort)) {
 			ZApplication.printFAIL();
 			LOG.error("端口[{}]不合法,请检查,更换端口在[{}]到[{}]之间", serverPort, PortChecker.PORT_MIN, PortChecker.PORT_MAX);
-			System.exit(0);
+			System.exit(1);
 		}
 
 		if (PortChecker.isPortInUse(serverPort)) {
 			ZApplication.printFAIL();
 			LOG.error("端口[{}]已被占用,请检查,更换端口或者停掉正在使用此端口的进程?", serverPort);
-			System.exit(0);
+			System.exit(1);
 		}
 
 		return serverPort;
